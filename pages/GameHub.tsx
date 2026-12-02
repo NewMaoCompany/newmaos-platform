@@ -260,9 +260,9 @@ export const GameHub = () => {
                 <p className="text-white/50 text-[13px] sm:text-[15px] font-medium leading-relaxed max-w-[320px] group-hover:text-white/80 transition-colors line-clamp-2">
                   {game.description}
                 </p>
-                <div className="mt-4 flex items-center gap-2 bg-black/40 w-max px-3 py-1.5 rounded-full border border-white/5">
-                   <span className="material-symbols-outlined text-amber-400 text-sm">monetization_on</span>
-                   <span className="text-xs font-bold text-white/80">{game.cost} Coins per play</span>
+                <div className="mt-4 flex items-center gap-2 bg-emerald-500/10 w-max px-3 py-1.5 rounded-full border border-emerald-400/20">
+                   <span className="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                   <span className="text-xs font-bold text-emerald-300">Free Play</span>
                 </div>
               </div>
 

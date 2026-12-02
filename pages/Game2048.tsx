@@ -6,7 +6,7 @@ type Tile = { id: number; value: number; row: number; col: number; mergedFrom?: 
 
 export const Game2048 = () => {
   const navigate = useNavigate();
-  const { awardPoints, spendPoints, saveGameStats } = useApp();
+  const { awardPoints, saveGameStats } = useApp();
   const [board, setBoard] = useState<Tile[]>([]);
   const [score, setScore] = useState(0);
   const [gameOver, setGameOver] = useState(false);
@@ -54,12 +54,7 @@ export const Game2048 = () => {
     setGameOver(false);
   }, [spawnTile]);
 
-  const handleStart = async () => {
-    const res = await spendPoints(5, '2048_game');
-    if (!res.success) {
-      alert("Not enough coins to play! (Cost: 5 Coins)");
-      return;
-    }
+  const handleStart = () => {
     initGame();
     setGameStarted(true);
   };
@@ -265,7 +260,7 @@ export const Game2048 = () => {
                    onClick={handleStart}
                    className="px-14 py-5 border-[0.5px] border-[#3E2723]/30 rounded-full font-bold text-[10px] uppercase tracking-[0.4em] hover:bg-[#3E2723] hover:text-white transition-all shadow-sm active:scale-95"
                 >
-                   Begin Mediation (5 Coins)
+                   Begin Mediation
                 </button>
             </div>
           )}
@@ -278,7 +273,7 @@ export const Game2048 = () => {
                    onClick={handleStart}
                    className="px-14 py-5 border-[0.5px] border-[#3E2723]/30 rounded-full font-bold text-[10px] uppercase tracking-[0.4em] hover:bg-[#3E2723] hover:text-white transition-all shadow-sm active:scale-95"
                 >
-                   Begin Mediation (5 Coins)
+                   Begin Mediation
                 </button>
             </div>
           )}

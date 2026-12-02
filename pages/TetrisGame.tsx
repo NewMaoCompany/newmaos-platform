@@ -17,7 +17,7 @@ const TETROMINOS = {
 
 export const TetrisGame = () => {
   const navigate = useNavigate();
-  const { awardPoints, spendPoints, saveGameStats } = useApp();
+  const { awardPoints, saveGameStats } = useApp();
   const [grid, setGrid] = useState<string[][]>(Array(ROWS).fill(null).map(() => Array(COLS).fill('')));
   const [activePiece, setActivePiece] = useState<any>(null);
   const [pos, setPos] = useState({ x: 3, y: 0 });
@@ -143,12 +143,7 @@ export const TetrisGame = () => {
       spawnPiece();
   };
 
-  const handleStart = async () => {
-      const res = await spendPoints(10, 'tetris_game');
-      if (!res.success) {
-         alert("Not enough coins to play! (Cost: 10 Coins)");
-         return;
-      }
+  const handleStart = () => {
       startGame();
   };
 
@@ -269,7 +264,7 @@ export const TetrisGame = () => {
                    onClick={handleStart}
                    className="px-12 py-4 border border-cyan-500/50 text-cyan-400 font-black text-sm uppercase tracking-[0.5em] hover:bg-cyan-400/20 active:scale-95 transition-all shadow-[0_0_30px_rgba(0,242,255,0.2)]"
                 >
-                   Initiate Stack (10 Coins)
+                   Initiate Stack
                 </button>
               </div>
           )}
@@ -288,7 +283,7 @@ export const TetrisGame = () => {
                    onClick={handleStart}
                    className="px-14 py-5 bg-white text-black font-black text-xs uppercase tracking-[0.4em] shadow-[0_20px_50px_rgba(0,0,0,0.5)] active:scale-95 transition-all w-full"
                 >
-                   Stabilize Hull (10 Coins)
+                   Stabilize Hull
                 </button>
               </div>
           )}

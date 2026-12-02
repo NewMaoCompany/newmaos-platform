@@ -6,7 +6,7 @@ type Cell = { row: number; col: number; isMine: boolean; isRevealed: boolean; is
 
 export const MinesweeperGame = () => {
   const navigate = useNavigate();
-  const { awardPoints, spendPoints, saveGameStats } = useApp();
+  const { awardPoints, saveGameStats } = useApp();
   const [board, setBoard] = useState<Cell[][]>([]);
   const [gameOver, setGameOver] = useState(false);
   const [gameWon, setGameWon] = useState(false);
@@ -62,12 +62,7 @@ export const MinesweeperGame = () => {
     setIsPlaying(false);
   }, [rows, cols, mineCount]);
 
-  const handleStart = async () => {
-    const res = await spendPoints(10, 'minesweeper_game');
-    if (!res.success) {
-      alert("Not enough coins to play! (Cost: 10 Coins)");
-      return;
-    }
+  const handleStart = () => {
     initBoard();
   };
 
@@ -164,7 +159,7 @@ export const MinesweeperGame = () => {
         {(!isPlaying && !gameOver && !gameWon && time === 0) && (
            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm">
              <button onClick={handleStart} className="px-12 py-4 bg-[#00ff88]/10 border border-[#00ff88]/50 text-[#00ff88] font-black uppercase tracking-widest hover:bg-[#00ff88]/20 transition-all shadow-[0_0_30px_rgba(0,255,136,0.2)]">
-               Initialize Grid (10 Coins)
+               Initialize Grid
              </button>
            </div>
         )}
@@ -200,7 +195,7 @@ export const MinesweeperGame = () => {
               {gameWon ? 'SYSTEM CLEARED' : 'CRITICAL FAILURE'}
             </h3>
             <button onClick={handleStart} className="px-8 py-3 bg-white/10 border border-white/20 rounded-full hover:bg-white/20 transition-all uppercase tracking-widest text-sm font-bold">
-              Restart Mission (10 Coins)
+              Restart Mission
             </button>
           </div>
         )}

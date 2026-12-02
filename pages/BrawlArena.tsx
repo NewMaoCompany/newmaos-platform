@@ -4,18 +4,13 @@ import { useApp } from '../AppContext';
 
 export const BrawlArena = () => {
     const navigate = useNavigate();
-    const { spendPoints, awardPoints, saveGameStats } = useApp();
+    const { awardPoints, saveGameStats } = useApp();
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [gameStarted, setGameStarted] = useState(false);
     const [gameOver, setGameOver] = useState(false);
     const [score, setScore] = useState(0);
 
-    const handleStart = async () => {
-        const res = await spendPoints(20, 'brawl_arena');
-        if (!res.success) {
-            alert(`Failed to start: ${res.reason || "Unknown error"}`);
-            return;
-        }
+    const handleStart = () => {
         setScore(0);
         setGameOver(false);
         setGameStarted(true);
@@ -325,7 +320,7 @@ export const BrawlArena = () => {
                         Last one standing takes all. Use WASD to move, Mouse to aim and shoot.
                     </p>
                     <button onClick={handleStart} className="px-14 py-5 bg-[#ffcc00] text-black font-black uppercase tracking-[0.4em] rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_40px_rgba(255,204,0,0.4)]">
-                        Enter Arena (20 Coins)
+                        Enter Arena
                     </button>
                 </div>
             )}
@@ -338,7 +333,7 @@ export const BrawlArena = () => {
                         <span className="text-5xl font-black text-white tabular-nums">{score}</span>
                     </div>
                     <button onClick={handleStart} className="px-14 py-5 bg-white text-black font-black uppercase tracking-[0.4em] rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(255,255,255,0.3)]">
-                        Rematch (20 Coins)
+                        Rematch
                     </button>
                 </div>
             )}

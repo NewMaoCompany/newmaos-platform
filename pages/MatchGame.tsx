@@ -51,7 +51,7 @@ const createBoard = (): Cell[][] => {
 const cloneBoard = (b: Cell[][]): Cell[][] => b.map(row => row.map(cell => ({ ...cell })));
 
 export const MatchGame = ({ onBack }: { onBack: () => void }) => {
-  const { awardPoints, spendPoints, saveGameStats, saveSectionProgress, sectionProgressMap } = useApp();
+  const { awardPoints, saveGameStats, saveSectionProgress, sectionProgressMap } = useApp();
   const [stage, setStage] = useState<'selector' | 'game'>('selector');
   const [currentLevelId, setCurrentLevelId] = useState(1);
   const [board, setBoard] = useState<Cell[][]>(() => createBoard());
@@ -203,12 +203,7 @@ export const MatchGame = ({ onBack }: { onBack: () => void }) => {
     setMoves(LEVELS.find(l => l.id === id)!.moves); setGameResult(null); setStage('game'); setPropCounts({ hammer: 1, prism: 1, shuffle: 1 });
   };
 
-  const handleStartLevel = async (id: number) => {
-    const res = await spendPoints(5, `match3_lvl_${id}`);
-    if (!res.success) {
-      alert("Not enough coins to play! (Cost: 5 Coins)");
-      return;
-    }
+  const handleStartLevel = (id: number) => {
     startLevel(id);
   };
 
@@ -245,9 +240,8 @@ export const MatchGame = ({ onBack }: { onBack: () => void }) => {
                        <div className="px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 text-[10px] font-black tracking-tight shadow-inner mb-1">
                           {l.target.toLocaleString()} PT
                        </div>
-                       <div className="absolute bottom-3 flex items-center gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
-                          <span className="material-symbols-outlined text-[10px] text-amber-500">monetization_on</span>
-                          <span className="text-[9px] font-black text-amber-600">5 COINS</span>
+                       <div className="absolute bottom-3 flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+                          <span className="text-[9px] font-black text-emerald-600">FREE</span>
                        </div>
                     </button>
                  ))}

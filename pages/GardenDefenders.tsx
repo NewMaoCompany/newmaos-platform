@@ -4,18 +4,13 @@ import { useApp } from '../AppContext';
 
 export const GardenDefenders = () => {
     const navigate = useNavigate();
-    const { spendPoints, awardPoints, saveGameStats } = useApp();
+    const { awardPoints, saveGameStats } = useApp();
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [gameStarted, setGameStarted] = useState(false);
     const [gameOver, setGameOver] = useState(false);
     const [score, setScore] = useState(0);
 
-    const handleStart = async () => {
-        const res = await spendPoints(15, 'garden_defenders');
-        if (!res.success) {
-            alert(`Failed to start: ${res.reason || "Unknown error"}`);
-            return;
-        }
+    const handleStart = () => {
         setScore(0);
         setGameOver(false);
         setGameStarted(true);
@@ -279,7 +274,7 @@ export const GardenDefenders = () => {
                             Plant defenders to stop the neon bugs. Collect suns to plant. Cost: 100 Sun per defender.
                         </p>
                         <button onClick={handleStart} className="px-14 py-5 bg-[#34c759] text-black font-black uppercase tracking-[0.4em] rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(52,199,89,0.3)]">
-                            Protect Garden (15 Coins)
+                            Protect Garden
                         </button>
                     </div>
                 )}
@@ -292,7 +287,7 @@ export const GardenDefenders = () => {
                             <span className="text-4xl font-black text-white tabular-nums">{score}</span>
                         </div>
                         <button onClick={handleStart} className="px-14 py-5 bg-white text-black font-black uppercase tracking-[0.4em] rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(255,255,255,0.3)]">
-                            Retry Defense (15 Coins)
+                            Retry Defense
                         </button>
                     </div>
                 )}

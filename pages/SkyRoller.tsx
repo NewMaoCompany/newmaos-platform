@@ -4,28 +4,18 @@ import { useApp } from '../AppContext';
 
 export const SkyRoller = () => {
     const navigate = useNavigate();
-    const { spendPoints, awardPoints, saveGameStats } = useApp();
+    const { awardPoints, saveGameStats } = useApp();
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [gameStarted, setGameStarted] = useState(false);
     const [gameOver, setGameOver] = useState(false);
     const [score, setScore] = useState(0);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-    const handleStart = async () => {
-        setErrorMsg("Starting...");
-        try {
-            const res = await spendPoints(10, 'sky_roller');
-            if (!res.success) {
-                setErrorMsg(`Failed: ${res.reason || "Unknown error"}`);
-                return;
-            }
-            setErrorMsg(null);
-            setScore(0);
-            setGameOver(false);
-            setGameStarted(true);
-        } catch (e: any) {
-            setErrorMsg(`Exception: ${e.message}`);
-        }
+    const handleStart = () => {
+        setErrorMsg(null);
+        setScore(0);
+        setGameOver(false);
+        setGameStarted(true);
     };
 
     useEffect(() => {
@@ -207,7 +197,7 @@ export const SkyRoller = () => {
                     </p>
                     {errorMsg && <p className="text-red-500 mb-4 font-bold bg-black/50 px-4 py-2 rounded border border-red-500/50">{errorMsg}</p>}
                     <button onClick={handleStart} className="px-14 py-5 bg-gradient-to-r from-[#ff9500] to-[#ff0055] text-white font-black uppercase tracking-[0.4em] rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_40px_rgba(255,149,0,0.4)]">
-                        Launch Sequence (10 Coins)
+                        Launch Sequence
                     </button>
                 </div>
             )}
@@ -220,7 +210,7 @@ export const SkyRoller = () => {
                         <span className="text-5xl font-black text-white tabular-nums">{score}m</span>
                     </div>
                     <button onClick={handleStart} className="px-14 py-5 bg-white text-black font-black uppercase tracking-[0.4em] rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(255,255,255,0.3)]">
-                        Retry Jump (10 Coins)
+                        Retry Jump
                     </button>
                 </div>
             )}
