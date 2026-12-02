@@ -2886,7 +2886,7 @@ export const AppProvider = ({ children }: React.PropsWithChildren) => {
         // Mark that the login prompt has been dismissed for this new session
         sessionStorage.setItem('hasDismissedLoginPrompt', 'true');
 
-        window.location.replace(window.location.origin + '/#/');
+        window.location.replace(window.location.origin + '/#/dashboard');
     };
 
     const toggleCourse = (course: CourseType) => {

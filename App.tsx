@@ -14,6 +14,7 @@ import { Settings } from './pages/Settings';
 import { Signup } from './pages/StaticPages';
 import { ResetPassword } from './pages/ResetPassword';
 import { VerifyEmail } from './pages/VerifyEmail';
+import { NoelLanding } from './pages/NoelLanding';
 
 // === LAZY IMPORTS: Sub-route pages loaded on demand ===
 const Practice = React.lazy(() => import('./pages/Practice').then(m => ({ default: m.Practice })));
@@ -99,6 +100,7 @@ const AppRoutes = () => {
   const { isAuthLoading, isAuthenticated, user, isPro, recordLoginStreak, setIsStreakModalOpen } = useApp();
   const location = useLocation();
   const path = location.pathname;
+  const isNoelPage = path === '/' || path === '/noel';
 
   // Streak Modal State
   const [showStreakModal, setShowStreakModal] = useState(false);
@@ -115,7 +117,7 @@ const AppRoutes = () => {
       if (!isAuthenticated || !user?.id) return;
 
       // Only trigger on "Main" entry pages (Dashboard or Practice) 
-      const isEntryPage = path === '/dashboard' || path === '/' || path === '/practice';
+      const isEntryPage = path === '/dashboard' || path === '/practice';
       if (!isEntryPage) return;
 
       try {
@@ -150,6 +152,10 @@ const AppRoutes = () => {
 
 
 
+  if (isNoelPage) {
+    return <NoelLanding />;
+  }
+
   if (isAuthLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-surface-light dark:bg-surface-dark">
@@ -160,7 +166,7 @@ const AppRoutes = () => {
 
 
   // Define Main Pages
-  const isDashboard = path === '/dashboard' || path === '/';
+  const isDashboard = path === '/dashboard';
   const isPractice = path === '/practice';
   const isAnalysis = path === '/analysis';
   const isForum = path.startsWith('/forum');
@@ -171,7 +177,9 @@ const AppRoutes = () => {
   const isPracticeSession = path.startsWith('/practice/session') || path.startsWith('/practice/unit/');
 
   return (
-    <div className={`h-[100dvh] w-full bg-background-light dark:bg-background-dark overflow-x-hidden overflow-y-hidden relative ${isPracticeSession ? '' : 'min-w-[360px]'}`}>
+    <>
+      <CoinCollector />
+      <div className={`h-[100dvh] w-full bg-background-light dark:bg-background-dark overflow-x-hidden overflow-y-hidden relative ${isPracticeSession ? '' : 'min-w-[360px]'}`}>
 
 
       {/* Persistent Page Layers (Main 5) */}
@@ -262,7 +270,8 @@ const AppRoutes = () => {
             <Route path="/analysis" element={<div />} />
             <Route path="/forum" element={<div />} />
             <Route path="/settings" element={<div />} />
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/noel" element={<div />} />
+            <Route path="/" element={<div />} />
           </Routes>
         </Suspense>
       </div>
@@ -275,7 +284,10 @@ const AppRoutes = () => {
         isRecovery={isStreakRecovery}
         checkinResult={checkinResult}
       />
-    </div>
+      </div>
+      <ProWelcomeModal />
+      <AchievementPopupManager />
+    </>
   );
 };
 
@@ -285,11 +297,7 @@ const App = () => {
       <ErrorBoundary>
         <AppProvider>
           <Router>
-            <CoinCollector />
-
             <AppRoutes />
-            <ProWelcomeModal />
-            <AchievementPopupManager />
           </Router>
         </AppProvider>
       </ErrorBoundary>
