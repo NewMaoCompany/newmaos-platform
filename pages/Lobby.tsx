@@ -231,8 +231,8 @@ export const Lobby = () => {
 
         </div>
 
-        {/* MAIN APP GRID: TRANSLUCENT STYLE - 3 COLUMN GRID */}
-        <div className="w-full max-w-[950px] grid grid-cols-2 sm:grid-cols-3 gap-12 sm:gap-24 mt-6 animate-scale-in px-10 justify-items-center">
+        {/* MAIN APP GRID: TRANSLUCENT STYLE - 4 COLUMN GRID */}
+        <div className="w-full max-w-[1050px] grid grid-cols-2 sm:grid-cols-4 gap-10 sm:gap-16 mt-6 animate-scale-in px-10 justify-items-center">
           <AppIcon 
             icon="school" 
             label="Learning" 
@@ -251,6 +251,12 @@ export const Lobby = () => {
             label="Prestige" 
             glowColor="#FFD60A" 
             onClick={() => navigate('/prestige')} 
+          />
+          <AppIcon 
+            icon="park" 
+            label="Christmas" 
+            glowColor="#34C759" 
+            onClick={() => navigate('/noel')} 
           />
         </div>
 

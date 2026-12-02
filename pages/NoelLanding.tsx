@@ -8,7 +8,7 @@ export const NoelLanding: React.FC = () => {
     const handleMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       if (event.data?.type === 'NOEL_EXIT') {
-        navigate('/dashboard', { replace: true });
+        navigate('/lobby', { replace: true });
       }
     };
 
